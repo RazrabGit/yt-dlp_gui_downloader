@@ -1,0 +1,65 @@
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.aps
+*.ncb
+*.opt
+*.plg
+*.sdf
+*.opensdf
+*.cachefile
+
+# Build artifacts
+x64/
+Win32/
+Debug/
+Release/
+out/
+build/
+ytdlp_gu.*
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.obj
+*.tlog
+*.log
+*.lastbuildstate
+*.recipe
+*.exp
+*.lib
+*.res
+*.tmp
+*.new
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# Downloaded components and media
+yt-dlp.exe
+deno.exe
+ffmpeg.exe
+ffprobe.exe
+ffplay.exe
+*.part
+*.ytdl
+
+# Secrets / cookies
+cookies.txt
+*.cookies
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
