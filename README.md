@@ -1,180 +1,183 @@
 # yt-dlp GUI Downloader
 
-Графическая оболочка для [yt-dlp](https://github.com/yt-dlp/yt-dlp) на C++ / wxWidgets для Windows.
+[English](README.md) | [Русский](README.ru.md)
 
-Программа позволяет скачивать плейлисты и отдельные видео/треки, извлекать аудио в MP3, выбирать качество и кодек, работать с cookies для авторизованного контента, а также устанавливать и обновлять необходимые компоненты (`yt-dlp`, Deno, FFmpeg) прямо из интерфейса.
+A C++ / wxWidgets graphical front-end for [yt-dlp](https://github.com/yt-dlp/yt-dlp) on Windows.
 
-## Возможности
+The app lets you download playlists and individual videos/tracks, extract audio to MP3, choose quality and codecs, use cookies for authorized content, and install/update the required components (`yt-dlp`, Deno, FFmpeg) directly from the UI.
 
-- Скачивание плейлистов и одиночных видео.
-- Аудио в MP3: качество `Best (VBR 0)`, `320`, `192`, `128 kbps`.
-- Видео в MP4: `Best`, `2160p (4K)`, `1440p`, `1080p`, `720p`, `480p`, `360p`.
-- Выбор кодека видео:
-  - **Совместимый (H.264/AAC)** — открывается в стандартном проигрывателе Windows и на большинстве устройств;
-  - **Максимальное качество (AV1/Opus)** — лучшее качество YouTube, но нужен плеер с поддержкой AV1/Opus (VLC, mpv) или расширения кодеков Windows.
-- Установка и обновление компонентов:
-  - `yt-dlp.exe` — всегда обновляется до последней версии;
-  - `deno.exe` — скачивается, если отсутствует;
-  - `ffmpeg.exe`, `ffprobe.exe`, `ffplay.exe` и необходимые DLL — скачиваются, если отсутствуют.
-- Можно указать папку с уже скачанными компонентами — программа сама найдёт файлы (включая подпапку `bin`).
-- Поддержка cookies:
-  - файл `cookies.txt` в формате Netscape;
-  - чтение cookies из установленного браузера (`--cookies-from-browser`);
-  - подсказки по возрастным ограничениям и выбору браузера.
-- Прогресс плейлиста и текущего видео, пауза/продолжение, остановка.
-- Вкладки «Лог» и «Ошибки» с превью для недоступных треков.
-- Кнопка быстрого открытия папки вывода.
-- Русский и английский интерфейс.
-- Сворачиваемые секции дополнительных параметров и дополнительной информации.
+## Features
 
-## Требования
+- Download playlists and single videos.
+- Audio to MP3: `Best (VBR 0)`, `320`, `192`, `128 kbps`.
+- Video to MP4: `Best`, `2160p (4K)`, `1440p`, `1080p`, `720p`, `480p`, `360p`.
+- Video codec selection:
+  - **Compatible (H.264/AAC)** — plays in Windows Media Player and on most devices;
+  - **Maximum quality (AV1/Opus)** — best YouTube quality, but requires a player with AV1/Opus support (VLC, mpv) or Windows codec extensions.
+- Component installation and updates:
+  - `yt-dlp.exe` — always updated to the latest version;
+  - `deno.exe` — downloaded if missing;
+  - `ffmpeg.exe`, `ffprobe.exe`, `ffplay.exe` and required DLLs — downloaded if missing.
+- You can point to a folder with already downloaded components — the app finds the files automatically (including a `bin` subfolder).
+- Cookie support:
+  - `cookies.txt` in Netscape format;
+  - reading cookies from an installed browser (`--cookies-from-browser`);
+  - hints for age-restricted content and browser choice.
+- Playlist and current video progress, pause/resume, stop.
+- “Log” and “Errors” tabs with thumbnails for unavailable tracks.
+- Quick button to open the output folder.
+- Russian and English UI.
+- Collapsible sections for additional parameters and additional information.
+
+## Requirements
 
 - Windows 10/11 x64.
 - Visual Studio 2022 (toolset `v143`).
 - wxWidgets 3.2.12 x64.
-- Для работы скачивания:
+- For downloading:
   - `yt-dlp.exe`;
-  - `deno.exe` (рекомендуется версия 2.3.0+);
-  - `ffmpeg.exe` и `ffprobe.exe`.
+  - `deno.exe` (version 2.3.0+ recommended);
+  - `ffmpeg.exe` and `ffprobe.exe`.
 
-Компоненты `yt-dlp`, Deno и FFmpeg **не входят в репозиторий** — программа скачивает их с официальных источников по кнопке в разделе «Компоненты» либо использует уже скачанные файлы по указанным путям.
+`yt-dlp`, Deno, and FFmpeg are **not included in the repository** — the app downloads them from official sources using the button in the “Components” section, or uses already downloaded files from the specified paths.
 
-## Сборка
+## Building
 
-Корень репозитория — папка с решением `ytdlp_gui_downloader.sln`; сам проект лежит в подпапке `ytdlp_gui_downloader\`.
+The repository root is the folder containing `ytdlp_gui_downloader.sln`; the project itself is in the `ytdlp_gui_downloader\` subfolder.
 
-Проект использует Visual Studio `.vcxproj` и подключает wxWidgets через `wxwidgets.props`. В текущей конфигурации в `ytdlp_gui_downloader\ytdlp_gui_downloader.vcxproj` прописан путь (относительно папки проекта):
+The project uses Visual Studio `.vcxproj` and includes wxWidgets via `wxwidgets.props`. The current configuration in `ytdlp_gui_downloader\ytdlp_gui_downloader.vcxproj` uses this path (relative to the project folder):
 
 ```text
 ..\..\..\..\..\Libraries\wxWidgets\3.2.12\wxwidgets.props
 ```
 
-Если wxWidgets установлен в другое место, поправьте путь импорта `wxwidgets.props` в `ytdlp_gui_downloader\ytdlp_gui_downloader.vcxproj`.
+If wxWidgets is installed elsewhere, adjust the `wxwidgets.props` import path in `ytdlp_gui_downloader\ytdlp_gui_downloader.vcxproj`.
 
-Сборка через Visual Studio:
+Building with Visual Studio:
 
-1. Откройте `ytdlp_gui_downloader.sln` в Visual Studio 2022.
-2. Выберите конфигурацию `Release` и платформу `x64`.
-3. Соберите решение (`Build → Build Solution`).
+1. Open `ytdlp_gui_downloader.sln` in Visual Studio 2022.
+2. Select the `Release` configuration and `x64` platform.
+3. Build the solution (`Build → Build Solution`).
 
-Сборка из командной строки (из корня репозитория):
+Building from the command line (from the repository root):
 
 ```bat
 msbuild ytdlp_gui_downloader.sln /p:Configuration=Release /p:Platform=x64
 ```
 
-Готовый exe появится в `x64\Release\ytdlp_gui_downloader.exe` (при сборке через решение). Если собирать `.vcxproj` напрямую, exe окажется в `ytdlp_gui_downloader\x64\Release\ytdlp_gui_downloader.exe`.
+The resulting exe will be in `x64\Release\ytdlp_gui_downloader.exe` (when building via the solution). If you build the `.vcxproj` directly, the exe will be in `ytdlp_gui_downloader\x64\Release\ytdlp_gui_downloader.exe`.
 
-### Запуск и DLL
+### Running and DLLs
 
-Сейчас проект собран с динамической wxWidgets. Для запуска `Release`-сборки вне Visual Studio рядом с exe (или в `PATH`) должны быть:
+The project currently uses dynamic wxWidgets. To run the `Release` build outside Visual Studio, the following DLLs must be next to the exe (or in `PATH`):
 
 - `wxbase32u_vc14x_x64.dll`
 - `wxbase32u_net_vc14x_x64.dll`
 - `wxmsw32u_core_vc14x_x64.dll`
-- runtime MSVC (`MSVCP140.dll`, `VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`)
+- MSVC runtime (`MSVCP140.dll`, `VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`)
 
-В текущем окружении DLL wxWidgets лежат в (путь относительно папки проекта `ytdlp_gui_downloader\`):
+In the current environment, wxWidgets DLLs are located at (path relative to the `ytdlp_gui_downloader\` project folder):
 
 ```text
 ..\..\..\..\..\Libraries\wxWidgets\3.2.12\lib\vc14x_x64_dll
 ```
 
-Debug-сборку не стоит распространять — ей нужны отладочные DLL wxWidgets и отладочный runtime.
+Do not distribute Debug builds — they require debug wxWidgets DLLs and the debug runtime.
 
-## Первый запуск
+## First run
 
-1. В разделе **«Компоненты (yt-dlp, Deno, FFmpeg)»** выберите папку компонентов.
-2. Нажмите **«Установить»** — программа скачает отсутствующие компоненты и обновит `yt-dlp`.
-   - Если всё уже скачано, просто укажите папку с файлами.
-   - Для обновления только `yt-dlp` используйте кнопку **«Обновить yt-dlp»**.
-3. Проверьте пути в разделе **«Пути и авторизация»**:
-   - исполняемый файл yt-dlp;
-   - среда выполнения Deno;
-   - файл cookies (при необходимости);
-   - папка вывода.
-4. Вставьте URL плейлиста или одиночного видео, выберите формат и качество.
-5. Нажмите **«Скачать»**.
+1. In the **“Components (yt-dlp, Deno, FFmpeg)”** section, choose the components folder.
+2. Click **“Install”** — the app downloads missing components and updates `yt-dlp`.
+   - If everything is already downloaded, just point to the folder with the files.
+   - To update only `yt-dlp`, use the **“Update yt-dlp”** button.
+3. Check the paths in **“Paths & authorization”**:
+   - yt-dlp executable;
+   - Deno runtime;
+   - cookies file (if needed);
+   - output folder.
+4. Paste a playlist or single video URL and choose the format and quality.
+5. Click **“Download”**.
 
-## Возрастные ограничения и cookies
+## Age restrictions and cookies
 
-Для видео с возрастным ограничением YouTube нужна авторизованная сессия аккаунта, который может смотреть такой контент. Параметр `--age-limit 99` сам по себе проверку не обходит.
+Age-restricted YouTube videos require an authenticated session of an account that is allowed to watch such content. The `--age-limit 99` option alone does not bypass the check.
 
-Рабочие варианты:
+Working options:
 
-- **Firefox**: войдите в YouTube под подходящим аккаунтом и выберите в программе «Cookies из браузера» → `Firefox`.
-- **cookies.txt**: экспортируйте cookies из приватного окна браузера:
-  1. откройте приватное/инкогнито-окно;
-  2. войдите в аккаунт 18+, который может смотреть нужное видео;
-  3. откройте `https://www.youtube.com/robots.txt` в этой же вкладке;
-  4. экспортируйте cookies расширением вроде «Get cookies.txt LOCALLY»;
-  5. закройте окно, не выходя из аккаунта;
-  6. укажите файл в программе.
+- **Firefox**: sign in to YouTube with a suitable account and select “Cookies from browser” → `Firefox` in the app.
+- **cookies.txt**: export cookies from a private browser window:
+  1. open a private/incognito window;
+  2. sign in to an adult account that can watch the video;
+  3. open `https://www.youtube.com/robots.txt` in the same tab;
+  4. export cookies using an extension such as “Get cookies.txt LOCALLY”;
+  5. close the window without signing out;
+  6. select the file in the app.
 
-Chrome/Edge/Brave/Vivaldi/Opera на новых версиях Windows используют App-Bound Encryption и блокируют базу cookies во время работы, поэтому `--cookies-from-browser` для них часто выдаёт:
+Chrome/Edge/Brave/Vivaldi/Opera on recent Windows versions use App-Bound Encryption and lock the cookie database while running, so `--cookies-from-browser` often produces:
 
 - `Could not copy Chrome cookie database`
 - `Failed to decrypt with DPAPI`
 
-В этом случае используйте Firefox или `cookies.txt`.
+In that case, use Firefox or `cookies.txt`.
 
-## Настройки
+## Settings
 
-Настройки сохраняются в реестре Windows:
+Settings are stored in the Windows registry:
 
 ```text
 HKEY_CURRENT_USER\Software\ytdlp_gui_downloader
 ```
 
-Там хранятся пути к компонентам, папка вывода, формат/качество/кодек, параметры cookies, язык и последние URL.
+It stores component paths, the output folder, format/quality/codec, cookie options, language, and recent URLs.
 
-## Структура проекта
+## Project structure
 
 ```text
-ytdlp_gui_downloader.sln     — решение Visual Studio
-README.md
+ytdlp_gui_downloader.sln     — Visual Studio solution
+README.md                    - documentation (English)
+README.ru.md                 - documentation (Russian)
 LICENSE
 .gitignore
 
 ytdlp_gui_downloader/
   ytdlp_gui_downloader.vcxproj
   ytdlp_gui_downloader.vcxproj.filters
-  ytdlp_gui_downloader.rc      — ресурс иконки приложения
-  main.cpp                     — точка входа
-  MainFrame.h                  — объявление главного окна
-  MainFrame.cpp                — ядро: аргументы yt-dlp, процесс, сканирование, парсинг, ошибки, превью
-  MainFrameUi.cpp              — окно, вёрстка, язык, настройки, статусы, формат/качество
-  MainFrameComponents.cpp      — UI установки/обновления компонентов
+  ytdlp_gui_downloader.rc      — application icon resource
+  main.cpp                     — entry point
+  MainFrame.h                  — main window declaration
+  MainFrame.cpp                — core: yt-dlp arguments, process, scanning, parsing, errors, thumbnails
+  MainFrameUi.cpp              — window, layout, language, settings, statuses, format/quality
+  MainFrameComponents.cpp      — component installation/update UI
 
   ui/
-    FlatButton.h               — плоская кнопка
-    FlatGauge.h                — закруглённый прогресс-бар
-    FlatCheckBox.h             — плоский чекбокс
-    FlatChoice.h               — плоский выпадающий список
-    FlatSpinDouble.h           — спинбокс
-    FlatTabBook.h              — вкладки (FlatTabButton + FlatTabBook)
-    FlatCollapsiblePane.h      — сворачиваемая секция (FlatCollapseHeader + FlatCollapsiblePane)
+    FlatButton.h               — flat button
+    FlatGauge.h                — rounded progress bar
+    FlatCheckBox.h             — flat checkbox
+    FlatChoice.h               — flat drop-down choice
+    FlatSpinDouble.h           — spin box
+    FlatTabBook.h              — tabs (FlatTabButton + FlatTabBook)
+    FlatCollapsiblePane.h      — collapsible section (FlatCollapseHeader + FlatCollapsiblePane)
 
   components/
-    ComponentInstaller.h/.cpp  — загрузка, прогресс, распаковка и обновление yt-dlp, Deno, FFmpeg
+    ComponentInstaller.h/.cpp  — download, progress, extraction and update of yt-dlp, Deno, FFmpeg
 
   util/
-    AppUtils.h/.cpp            — работа с процессами, аргументами, поиск exe
-    UiUtils.h/.cpp             — шрифты, флаги, обёртки полей, layout-хелперы
+    AppUtils.h/.cpp            — process/argument helpers, executable lookup
+    UiUtils.h/.cpp             — fonts, flags, field wrappers, layout helpers
 
   resources/
-    app.ico                    — многоразмерная иконка приложения
-    app.png                    — исходник иконки
+    app.ico                    — multi-size application icon
+    app.png                    — icon source
 ```
 
-## Лицензии и сторонние компоненты
+## Licenses and third-party components
 
-Исходный код проекта распространяется под лицензией **MIT** — см. файл [`LICENSE`](LICENSE).
+The project source code is distributed under the **MIT License** — see [`LICENSE`](LICENSE).
 
-Проект использует и/или скачивает сторонние компоненты:
+The project uses and/or downloads third-party components:
 
 - **wxWidgets** — wxWindows Library Licence.
 - **yt-dlp** — Unlicense.
 - **Deno** — MIT.
-- **FFmpeg** (сборка `ffmpeg-master-latest-win64-gpl-shared.zip` из FFmpeg-Builds) — GPLv3. При распространении бинарников FFmpeg необходимо соблюдать условия GPL и прикладывать лицензию; программа сохраняет `FFmpeg-LICENSE.txt` в папку компонентов.
-- **yt-dlp-ejs** — Unlicense; входит в официальный `yt-dlp.exe`.
+- **FFmpeg** (`ffmpeg-master-latest-win64-gpl-shared.zip` from FFmpeg-Builds) — GPLv3. If you redistribute FFmpeg binaries, you must comply with the GPL and include the license; the app saves `FFmpeg-LICENSE.txt` into the components folder.
+- **yt-dlp-ejs** — Unlicense; bundled inside the official `yt-dlp.exe`.

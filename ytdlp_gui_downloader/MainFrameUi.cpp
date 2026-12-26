@@ -7,6 +7,7 @@
 #include <wx/filename.h>
 #include <wx/stdpaths.h>
 #include <wx/config.h>
+#include <wx/intl.h>
 #include <wx/utils.h>
 #include <wx/statbmp.h>
 #include <wx/artprov.h>
@@ -213,16 +214,16 @@ MainFrame::MainFrame()
         "downloaded.txt archive is stored in the root of this folder.";
 
     const wxString ruTipBrowserCookies =
-        "Вместо cookies.txt брать cookies напрямую из установленного браузера.\n"
+        "Вместо cookies.txt брать куки напрямую из установленного браузера.\n"
         "Полезно, если вы уже залогинены в YouTube в браузере.\n"
-        "Firefox и Chrome часто держат базу cookies заблокированной — браузер лучше закрыть.\n"
-        "Chrome/Edge/Brave/Vivaldi/Opera на новых версиях Windows шифруют cookies\n"
+        "Firefox и Chrome часто держат базу кук заблокированной — браузер лучше закрыть.\n"
+        "Chrome/Edge/Brave/Vivaldi/Opera на новых версиях Windows шифруют куки\n"
         "(App-Bound Encryption), и yt-dlp может их не прочитать\n"
         "(«Could not copy Chrome cookie database» / «Failed to decrypt with DPAPI»).\n"
-        "Если возрастные видео не скачиваются — подтяните cookies из Firefox\n"
+        "Если возрастные видео не скачиваются — подтяните куки из Firefox\n"
         "(у него нет хромовской системы шифрования) или правильно экспортируйте cookies.txt\n"
-        "из приватного окна: войти в аккаунт 18+, открыть youtube.com/robots.txt,\n"
-        "экспортировать cookies расширением и закрыть окно, не выходя из аккаунта.";
+        "из приватного окна: войти в совершеннолетний аккаунт, открыть youtube.com/robots.txt,\n"
+        "экспортировать куки расширением и закрыть окно, не выходя из аккаунта.";
     const wxString enTipBrowserCookies =
         "Take cookies directly from an installed browser instead of cookies.txt.\n"
         "Useful if you're already logged into YouTube in the browser.\n"
@@ -232,7 +233,7 @@ MainFrame::MainFrame()
         "(“Could not copy Chrome cookie database” / “Failed to decrypt with DPAPI”).\n"
         "If age-restricted videos fail to download — use cookies from Firefox\n"
         "(it doesn't use Chrome's encryption) or export cookies.txt properly\n"
-        "from a private window: sign in to an 18+ account, open youtube.com/robots.txt,\n"
+        "from a private window: sign in to an adult account, open youtube.com/robots.txt,\n"
         "export cookies with an extension and close the window without signing out.";
 
     const wxString ruTipFormat =
@@ -932,8 +933,22 @@ void MainFrame::loadSettings() {
     m_sleepRequestsSpin->SetValue(cfg->ReadDouble("sleepRequests", 0.5));
     m_sleepIntervalSpin->SetValue(cfg->ReadDouble("sleepInterval", 1.0));
 
-    wxString lang = cfg->Read("lang", "ru");
-    m_lang = (lang == "en") ? Lang::En : Lang::Ru;
+    wxString lang = cfg->Read("lang", "");
+    if (lang.IsEmpty()) {
+        int sysLang = wxLocale::GetSystemLanguage();
+        bool russian =
+            sysLang == wxLANGUAGE_RUSSIAN ||
+            sysLang == wxLANGUAGE_RUSSIAN_RUSSIA ||
+            sysLang == wxLANGUAGE_RUSSIAN_BELARUS ||
+            sysLang == wxLANGUAGE_RUSSIAN_KAZAKHSTAN ||
+            sysLang == wxLANGUAGE_RUSSIAN_KYRGYZSTAN ||
+            sysLang == wxLANGUAGE_RUSSIAN_MOLDOVA ||
+            sysLang == wxLANGUAGE_RUSSIAN_UKRAINE;
+        m_lang = russian ? Lang::Ru : Lang::En;
+    }
+    else {
+        m_lang = (lang == "en") ? Lang::En : Lang::Ru;
+    }
     if (m_langRuBtn) m_langRuBtn->SetValue(m_lang == Lang::Ru);
     if (m_langEnBtn) m_langEnBtn->SetValue(m_lang == Lang::En);
 
